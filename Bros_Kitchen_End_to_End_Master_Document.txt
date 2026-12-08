@@ -1,0 +1,1042 @@
+BRO'S KITCHEN
+END-TO-END PROJECT MASTER DOCUMENT
+Version: 1.0
+Prepared from the user's Bro's Kitchen planning PDFs, the Project Overview PDFs, and the latest conversation in which the homepage was implemented and reviewed.
+
+IMPORTANT READING RULE
+This document separates:
+1. USER'S ORIGINAL IDEAS / REQUIREMENTS
+2. DECISIONS THAT WERE LATER SELECTED IN THE PDFs
+3. CURRENT IMPLEMENTATION STATUS
+4. OPEN QUESTIONS / ITEMS NOT YET CONFIRMED
+
+If an earlier idea and a later decision differ, both are preserved and the later decision is marked as the current direction. Illustrative sample numbers in the PDFs are not treated as real sales. Product examples are not assumed to be the final menu.
+
+======================================================================
+1. PROJECT IDENTITY AND MAIN PURPOSE
+======================================================================
+
+Brand name:
+Bro's Kitchen
+
+Business concept:
+A food business focused mainly on rice varieties and noodles.
+
+Brand personality:
+"Mass and Class" was used in the earlier business-brand discussion.
+For the digital product, the user wants a premium, modern, futuristic and memorable presentation. The website should make visitors react with something like:
+"Ennada ippadi semmaya pannirukka! Nalla irukku. Eppadi da panna?"
+
+This reaction is an important design goal. The website should not look like a generic restaurant template.
+
+The digital project is NOT only a public food website and NOT only an online food-ordering system. The original plan combines:
+- Public restaurant website / brand presence
+- Installable PWA
+- Private admin area
+- Product management
+- Manual billing with automatic calculations
+- Product-wise quantity and money tracking
+- Daily sales history
+- Date/year-based dashboard
+- Comparison of two different sales dates
+- PDF sales reports
+- Shareable public report / website link
+- Future features as a separate section or roadmap
+
+Main system concept:
+PUBLIC WEBSITE + PRIVATE ADMIN DASHBOARD + BILLING + SALES ANALYTICS + REPORTING + PWA.
+
+The user and one friend are the intended administrators. The user explicitly said that nobody other than those two people should be able to access the private admin/billing area.
+
+======================================================================
+2. BUSINESS BACKGROUND FROM THE EARLIER PLANNING PDF
+======================================================================
+
+The earlier business planning conversation records:
+- Brand: Bro's Kitchen
+- Business concept: Rice & Noodles
+- Planned operating time: 4:00 PM to 10:30 PM
+- Planned setup: roadside / cart or vehicle-based food business, with a separate cooking room discussed.
+- Location ideas discussed: near a bus stop, market, milk centre, cloth shop, grocery shop or tea shop.
+- Two friends can cook and planned to work together.
+- Earlier brand direction was described as "Mass & Class".
+
+Earlier menu examples:
+- Chicken Rice
+- Chicken Noodles
+- Veg Rice
+- Veg Noodles
+- Egg Rice
+- Egg Noodles appeared in a later sample report.
+
+Earlier indicative prices recorded:
+- Chicken item: ₹60 dine-in / ₹70 parcel
+- Veg item: ₹50 dine-in / ₹60 parcel
+
+These were business-planning examples from an earlier discussion. Do NOT assume they are the final live website prices. The billing system must allow the admins to add products and set/edit each product's price manually.
+
+Earlier logo explorations included a friendship concept and a Red & Gold Vintage Café style. The current website design direction has since moved to a dark cinematic palette. Do not automatically apply the old Red & Gold palette to the current website.
+
+======================================================================
+3. ORIGINAL WEBSITE / PWA STRUCTURE
+======================================================================
+
+The user's first project-board drawing (described in the planning PDF) showed a Welcome section and a navigation bar with these sections:
+
+1. Home
+   - Main homepage / welcome screen.
+   - Strong brand identity and first impression.
+
+2. About
+   - Information about the business and its process / story.
+
+3. Billing
+   - Private admin billing area.
+   - Must require admin login.
+   - Not accessible to ordinary visitors.
+
+4. Future
+   - A section/place for future features and future development ideas.
+
+5. Founder
+   - Founder details / information about the people behind Bro's Kitchen.
+
+The early board showed the billing area as:
+ADMIN ONLY -> BRO'S KITCHEN BILLING (with photo) -> EMAIL CONFIRMATION -> ADD PRODUCT.
+
+Important clarification from the user's later explanation:
+The "email confirmation" idea was not a requirement to send every bill by email. The user's actual reason for wanting restricted access was that only the user and their friend should be able to log in. They said the access confirmation could be an email-based method, a keyword, or even a six-digit numerical code. Email is therefore NOT mandatory as the only login mechanism. Proper two-admin authentication and authorization are the actual requirement.
+
+The PDFs describe the navigation concept. The exact final URL/page routing and whether all sections will be separate routes or homepage sections have not yet been confirmed.
+
+======================================================================
+4. PRODUCT MANAGEMENT — USER'S EXACT BILLING IDEA
+======================================================================
+
+This is one of the most important parts of the project.
+
+The user wants admins to manually add products using an Add Product button.
+
+When adding a product:
+- Product Name is mandatory.
+- Fixed Price is mandatory.
+- A product must not be saved without its name.
+- A product must not be saved without its price.
+- After adding, the product's price can be edited.
+- Admin should be able to add different rice and noodle varieties as needed.
+- The system should track every product separately.
+
+Example from the user's explanation:
+Product name: Veg Noodles
+Fixed price: ₹60
+
+The user adds the product manually. The system then shows the product as an item available for billing / tracking.
+
+Price edit:
+If the current fixed price is ₹60 and the admin edits it to ₹80, the calculation should update automatically according to the user's stated rule and total quantity.
+
+The user explicitly described the product workflow as manual product entry using a button, with a mandatory price and an edit option.
+
+======================================================================
+5. BILLING CALCULATION — EXACT EXAMPLE
+======================================================================
+
+The user's original example must be preserved:
+
+Product: Veg Noodles
+Fixed price: ₹60
+
+First entry:
+- Quantity entered: 2
+- Calculation: 2 x ₹60
+- Amount: ₹120
+
+Second entry:
+- New quantity entered: 4
+- Previous quantity: 2
+- Combined quantity: 2 + 4 = 6
+- Second entry amount: 4 x ₹60 = ₹240
+- Combined amount: ₹120 + ₹240 = ₹360
+- Displayed total quantity: 6
+- Displayed total amount: ₹360
+
+The user expects the system to accumulate repeated entries of the same product. The second entry must not overwrite the first entry.
+
+Price-edit example:
+- Previous fixed price: ₹60
+- Edited fixed price: ₹80
+- Accumulated quantity: 6
+- Recalculated amount: 6 x ₹80 = ₹480
+
+The user specifically said that after editing the fixed price from ₹60 to ₹80, the total should automatically become ₹480.
+
+Implementation implication:
+For the user's intended calculation model, each product's currently displayed total is based on its accumulated quantity multiplied by its currently configured fixed price. The example shows that changing the fixed price recalculates the displayed total for the accumulated quantity.
+
+IMPORTANT DESIGN / DATA QUESTION TO RESOLVE BEFORE DATABASE IMPLEMENTATION:
+The PDF example treats a price edit as recalculating the whole accumulated quantity at the new price (6 x ₹80 = ₹480). That is the user's stated expected behaviour. A conventional historical sales ledger might instead preserve the price used at the time of each sale. Do not silently change the user's requested calculation. Before implementing permanent historical accounting, explain this distinction and ask whether old entries should also be repriced or whether only future entries should use the new price. The PDF's explicit example currently supports repricing all accumulated quantity.
+
+======================================================================
+6. EACH PRODUCT MUST BE TRACKED SEPARATELY
+======================================================================
+
+The user said that if six different products are added — for example Veg Noodles, Chicken Noodles and rice varieties — every product must have its own separate quantity and money total.
+
+The user's expected per-product information includes:
+- Product name
+- Fixed price
+- Quantity
+- Total money / amount
+- Edit option for price
+- Quantity entry / manual count
+- +1 button shown in the original board
+
+The original board also showed:
+- Fixed Price
+- Total Money
+- Product Quantity
+- Each Product Price Manually Count
+- Edited Option
+- Total Quantity
+- Manual Count
+- Button +1
+
+The +1 button means the admin can increment a product's quantity by one with a button. The PDF also describes entering quantities manually, so the system should support manual quantity entry as well as the +1 control.
+
+Example product table from the PDF (illustrative values):
+Product             Quantity     Fixed Price     Total
+Veg Noodles         6            ₹60             ₹360
+Chicken Noodles     4            ₹80             ₹320
+Veg Rice            5            ₹50             ₹250
+Chicken Rice        3            ₹90             ₹270
+Egg Rice            2            ₹70             ₹140
+
+These values are examples in the planning material, not confirmed final menu prices.
+
+The user wants:
+- Each product's own quantity.
+- Each product's own money amount.
+- No mixing one product's quantity with another product's quantity.
+- No mixing one product's money total with another product's money total.
+
+======================================================================
+7. GRAND TOTAL — ALL PRODUCTS COMBINED
+======================================================================
+
+In addition to individual product totals, the user wants one overall summary across all products.
+
+Required overall totals:
+- Grand Quantity = sum of all product quantities.
+- Grand Total / Grand Money = sum of all product amounts.
+
+The billing screen should make both levels easy to understand:
+A. Individual product quantity and amount.
+B. Overall grand quantity and grand amount for all products.
+
+The user's original wording explicitly asks for all six products' quantity and money total together, and also each product's separate money and quantity.
+
+The system should not show only a single total. Product-level and grand totals are both necessary.
+
+======================================================================
+8. ADMIN ACCESS AND SECURITY
+======================================================================
+
+The user's exact access requirement:
+Only two people — the user and the user's friend — should be able to log in to the private admin / billing area. Nobody else should be allowed access.
+
+The user initially mentioned:
+- Email confirmation, OR
+- A keyword, OR
+- A six-digit numerical code.
+
+Later clarification:
+Email itself is not compulsory. The purpose is to ensure that only the two authorised people can access the system.
+
+The later Project Overview design notes specify:
+- Two authorised Admin accounts.
+- Secure login/logout.
+- Protected admin routes.
+- Session management.
+- Database-level access control.
+- A six-digit PIN alone is not sufficient security.
+
+Therefore the intended implementation should include:
+- Exactly two authorised admin identities.
+- Secure authentication.
+- Login and logout.
+- Protected admin pages/routes.
+- Server/database authorization so a visitor cannot bypass the UI and access private data.
+- Session handling.
+- No public admin registration.
+- No third-party user access.
+
+Do not treat hiding the Billing link as sufficient security. The backend/database must enforce access rules.
+
+The final authentication provider selected in the later free architecture discussion is Supabase Auth.
+
+======================================================================
+9. DASHBOARD — DATE AND YEAR SELECTION
+======================================================================
+
+The user wants a dashboard that can show the sales for a selected date and year.
+
+User's exact date/year idea:
+- When the dashboard opens, the current date should appear automatically.
+- The current year should also be selected automatically.
+- Example used in the PDF: 2 December 2026, year 2026.
+- If the user selects an earlier date, the system should show the sales for that historical date.
+- The year should automatically move forward when a new calendar year begins.
+- Example: after 2026 ends, the default year should automatically become 2027.
+- The user specifically does not want irrelevant old years such as 1898 appearing as selectable choices.
+- The year selection should be limited sensibly, for example from the business starting year through the current year.
+- If a future date is selected and there are no sales, show "No Records" rather than fake or sample data.
+
+The user wants the dashboard to be useful every time either admin logs in, but also wants to show selected date/year information to friends and family.
+
+The PDF's illustrative dashboard used:
+- Select Date
+- Select Year
+- Total Quantity
+- Grand Total
+
+The sample values in that mockup (e.g. 120 quantity and ₹8,400) are illustrative only, not actual sales.
+
+======================================================================
+10. SALES HISTORY AND DAY-TO-DAY COMPARISON
+======================================================================
+
+The user gave a specific example:
+- Day 1 has a grand total and product/price information.
+- On Day 10, the user wants to compare Day 10 with Day 1.
+
+The user wants to choose two different dates and compare them.
+
+The comparison should show:
+- First selected date.
+- Second selected date.
+- Total sales amount for each date.
+- Total quantity for each date.
+- Product-wise quantity comparison.
+- Product-wise amount / money comparison.
+- Grand total comparison.
+- Whether sales increased or decreased.
+- Difference in money.
+- Growth or decrease percentage.
+
+The PDF's sample illustration:
+First date: 02 Dec 2026
+Second date: 11 Dec 2026
+First total sales: ₹5,000
+Second total sales: ₹8,000
+Difference: ₹3,000 higher
+First quantity: 80
+Second quantity: 120
+Growth: 60%
+
+These are sample values for illustration, not real sales or targets.
+
+The user also wants to compare each product's quantity and amount, not just the grand total.
+
+The comparison should work with any two selected dates, not only Day 1 and Day 10.
+
+======================================================================
+11. DAILY PDF REPORT AND SHARING
+======================================================================
+
+The user wants to select a date and year, view that day's sales, and download a PDF report.
+
+The PDF report should contain:
+- Bro's Kitchen branding.
+- Selected report date.
+- Product names.
+- Each product's quantity.
+- Each product's amount.
+- Grand Quantity.
+- Grand Total.
+
+Illustrative report data in the PDF:
+Veg Noodles — Qty 6 — ₹360
+Chicken Noodles — Qty 4 — ₹320
+Veg Rice — Qty 5 — ₹250
+Chicken Rice — Qty 3 — ₹270
+Egg Rice — Qty 2 — ₹140
+Egg Noodles — Qty 4 — ₹280
+Grand Quantity — 24
+Grand Total — ₹1,620
+
+These values are explicitly examples / sample report data, not actual recorded sales.
+
+The user wants to download the PDF and share it with other people.
+
+The user separately mentioned a website link:
+- A PDF can be downloaded and shared.
+- A website link can also be shared so other people can learn about the website / Bro's Kitchen.
+- The PDF report sharing and public website link are two distinct sharing uses.
+
+Privacy requirement:
+Public visitors must not be able to access private admin/billing pages or private sales data merely by visiting the public website. If a public shareable report link is implemented, it must be a deliberately generated public report/share view with controlled information. The exact public-report privacy design has not yet been fully specified.
+
+======================================================================
+12. USER INVITED IDEAS TO MAKE BILLING EASIER
+======================================================================
+
+In the PDF, the user asked for suggestions for making billing easier and smarter, but also said the original idea should remain easy and should not become complicated.
+
+This is an invitation to suggest practical improvements, not permission to change the original workflow without approval.
+
+Any additional billing convenience should be proposed first, explained simply, and confirmed before implementation.
+
+The core workflow must remain:
+- Manually add product.
+- Product name and price mandatory.
+- Edit product price.
+- Enter quantity manually and/or use +1.
+- Automatic per-product calculation.
+- Accumulate repeated entries.
+- Show each product separately.
+- Show grand quantity and grand total.
+
+======================================================================
+13. DESIGN DIRECTION — USER'S EXPECTATIONS
+======================================================================
+
+The user wants the website to look:
+- Premium.
+- Modern.
+- Futuristic.
+- Professional.
+- Different from a normal restaurant template.
+- Visually impressive from the first screen.
+- Rich in smooth animations.
+- Full of interesting, fresh visual details, but not messy.
+- Good on desktop and mobile.
+- Designed so visitors ask how it was made.
+
+The user initially asked for black and white with neon colours and invited a recommendation if another combination looked better.
+
+The PDFs record the selected digital design direction as:
+NEON EMBER.
+
+Finalised palette recorded in the Project Overview:
+- Deep Black: #090909
+- Pure White: #FFFFFF
+- Neon Orange: #FF5A1F
+- Electric Lime: #C7FF3D
+
+Colour usage:
+- Dark mode as default.
+- Light mode switch was included in the design principles.
+- Neon Orange is the primary accent.
+- Electric Lime is for occasional small highlights.
+- Do not use neon everywhere; too much neon would reduce the premium appearance.
+- White is used for text on the dark background.
+- Black and white remain the main foundation.
+
+Design principles:
+- Luxury minimalism.
+- Cinematic food photography.
+- Bold typography.
+- Premium smooth motion.
+- Glassmorphism elements where appropriate.
+- Neon accent lighting.
+- Interactive cards and hover effects.
+- Smooth transitions.
+- Good performance; animations must not make the site sluggish.
+
+The user's selected choices in the PDF design decision:
+- Accent: Neon Orange + Electric Lime.
+- Animation: Balanced / premium smooth animations.
+- Homepage: Both cinematic food photography and modern editorial typography.
+- Final design label: "Luxury Minimalism · Cinematic Food · Premium Motion".
+- Hero tagline used in the design system: "BOLD TASTE. BOLD EXPERIENCE."
+
+Restaurant design references recorded in the PDF:
+1. Genesis Restaurant — black/white branding, creative illustrations and award-winning animations.
+2. Khufu's Restaurant — immersive storytelling, interactive menu and cinematic experience.
+3. Jay Nok Modern Thai — neon-inspired gradients, bold typography and modern street-food identity.
+These were inspiration references only; the site must not copy them.
+
+Animation ideas recorded:
+- Cinematic hero entrance.
+- Food image reveal.
+- Floating food cards.
+- Scrolling marquee with Bro's Kitchen branding.
+- Animated dashboard numbers and chart transitions.
+- Smooth page transitions.
+- Custom loading animation.
+- Scroll-triggered reveals.
+- Neon button hover effects.
+- Theme transition.
+- Subtle background effects.
+- Image zoom and hover movement.
+Animations should feel premium and balanced, not distracting.
+
+Public website and Admin Dashboard should share the same overall design language but have different purposes:
+- Public website: creative, cinematic, food-focused.
+- Admin dashboard: premium, professional and data-focused.
+
+======================================================================
+14. HOMEPAGE / PUBLIC WEBSITE SECTIONS
+======================================================================
+
+The Project Overview roadmap says the public website should include:
+- Navigation.
+- Cinematic homepage.
+- Food menu showcase.
+- About section.
+- Founder section.
+- Premium animations.
+
+The later implementation discussion expanded the homepage target to:
+1. Navigation bar
+   - Brand logo/name.
+   - Home.
+   - About.
+   - Menu.
+   - Founder.
+   - Theme switch (dark/light).
+2. Cinematic hero section
+   - Large brand typography.
+   - Food photography.
+   - Neon orange CTA.
+   - Smooth entrance animations.
+3. Featured menu / food showcase.
+4. Our Story / brand story.
+5. Experience section.
+6. Footer with contact and social links.
+
+The first implemented hero currently uses:
+- Brand header.
+- "THE ART OF STREET FOOD" eyebrow.
+- Main headline: "BOLD TASTE. BOLD EXPERIENCE."
+- Description: "Not just food. It's a feeling. Freshly made rice & noodles, packed with flavour in every single bite."
+- "EXPLORE MENU" button.
+- "FRESHLY MADE. ALWAYS." indicator.
+- "GOOD FOOD. GOOD MOOD." note.
+- Scroll-to-discover link.
+- Food image composition on the right.
+
+The screenshot sent by the user showed this dark cinematic hero with a black background, orange glow, white headline, orange CTA and food image.
+
+======================================================================
+15. LATEST HERO SECTION FEEDBACK FROM THE USER
+======================================================================
+
+After running the homepage at localhost:3000, the user sent a screenshot and asked for specific changes.
+
+The user said:
+1. Bro's Kitchen shop name must be much bigger.
+2. The simple "BK" square logo should be removed/replaced.
+3. The replacement logo should represent friendship / two friends in an interesting way.
+4. The first food image does not immediately attract the user; the main food visual should be more appealing.
+5. The small "OUR SPECIAL" floating card should be removed.
+6. Instead, the main food image area should automatically slide through about five food photos.
+7. The rest of the colour combination is good.
+8. The existing animation is good and should be retained.
+9. The user later explicitly selected the logo concept "Abstract friendship symbol".
+10. The user rejected the later simple flame-like SVG concept, saying the logo still looked too normal and asking for a different logo.
+
+Current logo direction:
+- A distinctive abstract friendship symbol.
+- It should communicate two friends / partnership / connection.
+- It should not be a plain BK square.
+- It should not look like a generic or ordinary flame.
+- Bro's Kitchen text should be large and prominent.
+- The user has not approved a final logo artwork yet.
+
+Important:
+The previous assistant proposed a two-part flame SVG and increased the wordmark size, but the user later said the logo was too normal. Treat that SVG as NOT APPROVED. Do not reuse it as the final logo without redesigning it.
+
+Latest food hero direction:
+- Five food photos in the main image area.
+- Automatic slideshow / carousel.
+- The "OUR SPECIAL" floating card should not remain.
+- The food images should be attractive at first glance.
+- Keep the existing colour combination and good animations.
+- Manual slide navigation / thumbnails were proposed in code, but the user's confirmed core requirement is automatic sliding through five images. Whether thumbnails/arrows should remain is not yet confirmed.
+
+======================================================================
+16. TECHNICAL ARCHITECTURE — DECISION HISTORY
+======================================================================
+
+The PDFs contain an earlier proposed architecture and a later selected free architecture. Preserve the history so that the project does not accidentally switch stacks without discussion.
+
+EARLIER PROPOSED STACK:
+- Frontend: Next.js
+- Language: TypeScript
+- Styling: Tailwind CSS
+- Backend: Python FastAPI
+- Database: PostgreSQL
+- Authentication: secure session / JWT
+- PWA: Service Worker
+- PDF: PDF generation library
+- Hosting: VPS / Cloud
+
+Earlier system architecture:
+Bro's Kitchen PWA (Mobile / Desktop)
+  -> Public Website: Home, Menu, About
+  -> Admin Panel: Login, Billing, Reports
+  -> Python FastAPI backend: Authentication, Billing, Calculations, Reports
+  -> PostgreSQL database: Users, Products, Orders, Sales History
+
+The earlier recommendation was Next.js + FastAPI + PostgreSQL, with local development first and cloud deployment after testing.
+
+LATER SELECTED FREE ARCHITECTURE:
+The Project Overview PDF later records a move away from requiring a separate Python FastAPI server for the free architecture.
+
+Selected final stack recorded in the later PDF:
+- Frontend: Next.js + TypeScript
+- Styling: Tailwind CSS
+- Database: Supabase PostgreSQL
+- Authentication: Supabase Auth
+- Backend logic: Supabase Edge Functions
+- PWA: Service Worker
+- PDF: Browser-side PDF generation library
+- Code backup: GitHub Private Repository
+- Hosting: Cloudflare Pages / Cloudflare platform (the PDF's proposed free deployment architecture)
+
+The later PDF specifically says that a separate FastAPI server is not necessary for the selected free architecture; backend logic can be handled using Supabase Functions.
+
+The Project Overview PDF's final free stack:
+Frontend — Cloudflare Pages + Next.js
+Backend — Supabase Edge Functions
+Database — Supabase PostgreSQL
+Authentication — Supabase Auth
+Code Backup — GitHub Private Repository
+
+Treat this later free architecture as the current documented technical direction, unless the user later changes it.
+
+The PDF also lists the following free-plan estimates / limits as they appeared at planning time:
+- Cloudflare Pages: free static hosting.
+- Cloudflare Workers: 100,000+ requests/day (as stated in the PDF).
+- Supabase: 500 MB database (as stated in the PDF).
+- Supabase Auth: 50,000 monthly active users (as stated in the PDF).
+- GitHub: unlimited private repositories (as stated in the PDF).
+
+These are historical planning figures from the PDF, not verified current provider limits. Re-check current provider pricing/limits before deployment.
+
+Domain notes in the PDF:
+- A custom domain costs extra.
+- Domain pricing examples in the PDF were approximately:
+  .in ₹575
+  .co.in ₹475
+  .com ₹1,300
+  GST may apply and registrar prices can change.
+- These are historical examples, not guaranteed current prices.
+- The PDF recommended not buying a domain immediately; build and test the website first.
+- Suggested domain names included broskitchen.in, broskitchen.com and broskitchen.co.in.
+- broskitchen.in was shown as the earlier preference/recommendation, but no final domain purchase/confirmation is recorded.
+- Free hosting subdomain may be used at the start.
+- SSL was expected to be available through Cloudflare.
+- Supabase free project may pause after inactivity (as stated in the PDF).
+- The PDF warned that automatic database backups are not included in the free plan and manual backup/recovery must be planned.
+
+======================================================================
+17. DATABASE CONCEPTS MENTIONED IN THE PDFs
+======================================================================
+
+The earlier technical discussion mentioned these database entities/tables:
+- products
+- users
+- orders
+- order_items
+- daily_sales
+
+The database must support:
+- Two admin users.
+- Product names and fixed prices.
+- Product edits.
+- Quantity entries.
+- Billing calculations.
+- Per-product totals.
+- Grand totals.
+- Historical sales by date.
+- Daily sales reports.
+- Comparison between two dates.
+
+The exact final database schema, columns, relationships, constraints and migration scripts have NOT yet been designed or approved. Do not pretend that the schema is already complete.
+
+Important implementation issue to settle:
+The user's example says editing a product price from ₹60 to ₹80 changes the accumulated total from ₹360 to ₹480 for quantity 6. This may require storing product-level accumulated quantity and applying the current fixed price, or explicitly defining how historical bill entries are repriced. Confirm the intended rule before implementing permanent accounting records.
+
+======================================================================
+18. DEVELOPMENT ROADMAP RECORDED IN THE PROJECT OVERVIEW
+======================================================================
+
+The Project Overview PDF divides development into eight phases:
+
+PHASE 1 — Project Foundation
+- Next.js project structure.
+- Tailwind CSS.
+- Global fonts and colours.
+- Reusable UI components.
+
+PHASE 2 — Public Website
+- Cinematic homepage.
+- Navbar and navigation.
+- Food menu showcase.
+- About and Founder sections.
+- Premium animations.
+
+PHASE 3 — Admin Authentication
+- Two authorised admin accounts.
+- Secure login/logout.
+- Protected admin routes.
+- Session management.
+
+PHASE 4 — Product Management
+- Manually add products.
+- Product name mandatory.
+- Price mandatory.
+- Edit and delete products.
+- Product-wise tracking.
+
+PHASE 5 — Billing System
+- Quantity +1 button.
+- Automatic calculations.
+- Individual product totals.
+- Grand Quantity and Grand Total.
+
+PHASE 6 — Analytics Dashboard
+- Date and Year selection.
+- Daily sales history.
+- Day 1 vs Day 10 comparison.
+- Product-wise sales comparison.
+- Growth and decrease percentage.
+
+PHASE 7 — Reports & PWA
+- Daily PDF download.
+- Shareable public report link.
+- Installable PWA.
+- Mobile-responsive experience.
+
+PHASE 8 — Deployment
+- GitHub backup.
+- Cloud hosting.
+- Database security.
+- Custom domain.
+
+The user and assistant also agreed on a safe working process:
+- Do not rush.
+- Discuss and finalise a feature before coding it.
+- Preserve the original concept.
+- Explain code in beginner-friendly steps.
+- Do not unnecessarily rewrite code that already works.
+- Start with local development.
+- Add database and authentication after the UI foundation.
+- Test before deployment.
+- Security is important, especially the two-admin-only requirement.
+
+======================================================================
+19. CURRENT DEVELOPMENT ENVIRONMENT — FACTS FROM THE PDFs
+======================================================================
+
+The user installed Anti Gravity and created the project folder:
+D:\bro_xyz
+
+The project was created using npm and Next.js.
+
+The user ran:
+npm run dev
+
+The terminal output recorded:
+- Next.js 16.5.0
+- Turbopack running
+- Local URL: http://localhost:3000
+- Server ready successfully
+- GET / 200 was later recorded.
+
+The project uses the root-level App Router structure. There is no src folder in the inspected project.
+
+Observed project structure:
+bro_xyz/
+  app/
+    favicon.ico
+    globals.css
+    layout.tsx
+    page.tsx
+  public/
+  node_modules/
+  .gitignore
+  AGENTS.md
+  eslint.config.mjs
+  next.config.ts
+  package-lock.json
+  package.json
+  README.md
+  tsconfig.json (listed in the project overview's inspected structure)
+
+Important:
+Use app/page.tsx, app/globals.css and app/layout.tsx for this project. Do not assume src/app exists.
+
+The PDF records:
+- Next.js 16.5.0
+- React 19.3.1
+- TypeScript 5
+- Tailwind CSS 4.3.3
+- Framer Motion was initially not installed.
+- Lucide React was initially not installed.
+
+The user then ran:
+npm install framer-motion lucide-react
+
+The install produced an npm ERESOLVE peer dependency warning involving ESLint 10 and eslint-plugin-import peer compatibility, but the install was treated as successful. The PDF records zero vulnerabilities. The warning was not considered an install failure, and the instruction was not to change the ESLint setup immediately.
+
+The user was asked to verify:
+npm list framer-motion lucide-react
+
+The later conversation shows the user did run the command and had already checked it. Do not repeatedly ask them to install these packages unless a new issue appears.
+
+======================================================================
+20. CURRENT HOMEPAGE CODE / IMPLEMENTATION CONTEXT
+======================================================================
+
+The user shared the full current app/page.tsx and app/globals.css code in the latest conversation.
+
+Current page.tsx:
+- "use client"
+- imports motion from framer-motion
+- imports ArrowDown, ArrowUpRight, Flame from lucide-react
+- contains one main food image and one noodles thumbnail image from Unsplash
+- renders the cinematic hero described above
+- has BK square logo
+- has BRO'S KITCHEN small wordmark
+- has "MADE WITH PASSION"
+- has "THE ART OF STREET FOOD"
+- has large "BOLD TASTE. BOLD EXPERIENCE." heading
+- has description and Explore Menu CTA
+- has "FRESHLY MADE. ALWAYS."
+- has "GOOD FOOD. GOOD MOOD."
+- right-side image uses an orbit and arch-shaped food image
+- has a floating "OUR SPECIAL / Rice & Noodles" card
+- has vertical text "BOLD FLAVOUR CLUB — EST. 2026"
+- has image counter "01 / 04"
+- has scroll-to-discover link
+- includes entrance animation and floating-card animation.
+
+Current globals.css:
+- Dark black background #090909
+- Orange #FF5A1F
+- Lime #C7FF3D
+- White text
+- Grain/noise background
+- Orange and lime blurred background glows
+- Wide centered hero layout
+- Large bold typography
+- Orange CTA with lime hover
+- Circular orbit / food image composition
+- Floating card with glassmorphism
+- Responsive breakpoints at 900px and 650px
+- Reduced-motion accessibility rule
+
+The screenshot sent by the user showed the current hero running at:
+http://localhost:3000
+
+The user said the existing colour combination is good and animations are good. Preserve them unless the user asks for a change.
+
+Current status should be considered:
+- Local Next.js app runs.
+- Hero section exists and was visually reviewed.
+- The user has requested the hero changes listed in Section 15.
+- The five-image slider / logo redesign still needs a final approved implementation.
+- No evidence in the PDFs that database, authentication, billing, analytics, PDF reporting, PWA or deployment has been implemented yet.
+
+======================================================================
+21. LOGO REQUIREMENTS — CURRENT DIRECTION
+======================================================================
+
+The user explicitly said the simple BK logo is too ordinary and wants a different logo.
+
+The user selected:
+"Abstract friendship symbol"
+
+The user wants the symbol to communicate two friends / friendship / partnership without looking like a plain text monogram or ordinary icon.
+
+The user later rejected a proposed flame-based SVG as too normal. Therefore:
+- Do not reuse the BK square.
+- Do not reuse the simple flame SVG as the final logo.
+- Do not use a generic friendship / handshake stock icon.
+- Design a distinctive, memorable abstract symbol.
+- Make the Bro's Kitchen wordmark much larger than the original.
+- Keep the brand text highly visible.
+- The precise final artwork, geometry and typography still require design exploration and user approval.
+
+The user has asked for full code, not isolated fragments. When changing this homepage, provide the complete app/page.tsx and complete app/globals.css rather than only snippets, unless the user explicitly asks for a small patch.
+
+======================================================================
+22. FIVE-IMAGE FOOD SLIDER REQUIREMENTS
+======================================================================
+
+The current single main food image did not immediately attract the user.
+
+The user requested:
+- Replace the single static main image with about five food photos.
+- The images should automatically slide in the same main image location.
+- Remove the floating "OUR SPECIAL" card.
+- Make the food photos visually attractive and appetising.
+- Keep the right-side visual composition and overall dark cinematic feel.
+- Keep the existing good animations and colour combination.
+
+A previous code proposal implemented five images, automatic change every 4.5 seconds, thumbnails and previous/next controls. The user has not explicitly confirmed that all the thumbnails and manual controls are required. The confirmed requirement is the automatic five-photo slideshow.
+
+Food categories shown in the project planning include rice varieties and noodles. Images should fit the Bro's Kitchen menu identity rather than unrelated restaurant food.
+
+======================================================================
+23. ITEMS NOT YET CONFIRMED / OPEN QUESTIONS
+======================================================================
+
+Do not invent answers to these. Ask only when the relevant implementation stage arrives.
+
+1. Final logo artwork:
+   The abstract friendship direction is selected, but the user rejected the simple flame proposal. A final logo is not approved.
+
+2. Final menu:
+   Earlier examples include Chicken Rice, Chicken Noodles, Veg Rice, Veg Noodles, Egg Rice and Egg Noodles. The exact live menu and current prices need confirmation before loading production data.
+
+3. Price edit behaviour:
+   The user's example expects all accumulated quantity to recalculate at the new fixed price. Confirm whether this should also alter historical daily sales records or only the current product total.
+
+4. Email / confirmation:
+   Email is not mandatory. The actual requirement is only two authorised admin accounts. Exact authentication method and credentials setup remain to be implemented securely.
+
+5. Public sharing:
+   The user wants a PDF and a website link to share. Decide what information a public report link may reveal; private admin data must remain protected.
+
+6. Stock vs sold quantity:
+   The original diagram mentioned Product Quantity and Total Quantity. The user later explained this as sales quantity / billing quantity. No separate inventory-stock management requirement has been confirmed. Do not assume stock tracking is required.
+
+7. Email receipt:
+   The first board included Email Confirmation, but the user clarified the reason was access restriction, not a compulsory email receipt. Do not build automatic email bills unless requested later.
+
+8. Domain:
+   broskitchen.in was recommended in the PDF, but no final purchase or confirmed domain decision is recorded.
+
+9. Hosting:
+   The later PDF selected a free-first Cloudflare + Supabase architecture, but current provider plan limits and deployment compatibility must be checked when deploying.
+
+10. Final public site page routing:
+    Home, About, Billing, Future and Founder are in the original board. The exact route/section structure is not yet final.
+
+11. Additional billing improvements:
+    The user invited suggestions, but wants the process to stay easy. Suggest before adding.
+
+======================================================================
+24. IMPORTANT RULES FOR ANY AI / DEVELOPER CONTINUING THIS PROJECT
+======================================================================
+
+1. Treat this document and the source PDFs as the project requirements.
+2. Do not turn this into a generic online ordering website.
+3. The core purpose is public brand website plus private business management, billing and sales analytics.
+4. Preserve the user's product quantity and price calculation examples exactly.
+5. Two admins only. Do not add public signup.
+6. Public visitors must not access private billing or private sales data.
+7. Keep product-wise totals and grand totals.
+8. Date and year should default automatically to the current date/year.
+9. Historical dates must show their stored sales.
+10. Two-date comparison must include product-wise and grand-total comparisons.
+11. PDF report download is required.
+12. Public website link sharing and PDF sharing are separate requirements.
+13. Keep PWA / installable app in the roadmap.
+14. Use the later selected free architecture as the current documented direction: Next.js + TypeScript + Tailwind + Supabase PostgreSQL + Supabase Auth + Supabase Edge Functions + Cloudflare deployment + GitHub.
+15. Do not silently switch back to FastAPI. FastAPI was the earlier proposal; Supabase Edge Functions was the later free-architecture decision.
+16. Work inside the existing D:\bro_xyz project. Do not recreate the Next.js app.
+17. Use the root app/ folder, not src/app.
+18. Keep the existing dark cinematic design, Neon Orange and Electric Lime palette, and premium motion unless the user asks otherwise.
+19. Do not reuse the rejected BK square or rejected simple flame logo.
+20. Make Bro's Kitchen wordmark larger and more distinctive.
+21. Remove the "OUR SPECIAL" floating card from the hero.
+22. Use five attractive food photos in an automatic hero slideshow.
+23. When editing the current homepage, provide full files (page.tsx and globals.css), not partial fragments, because the user explicitly asked for complete code.
+24. Explain steps in beginner-friendly Tamil/Tanglish when guiding the user.
+25. Do not claim that a feature is complete unless it has actually been implemented and tested.
+26. Do not treat PDF mockup values as actual sales.
+27. Before changing an approved design or business rule, explain the impact and get the user's confirmation.
+28. Avoid unnecessary rewrites of working code.
+29. First local development, then database/authentication, then billing and analytics, then PWA and deployment.
+30. Prioritise data integrity, backup and recovery before the business relies on the system for real daily accounts.
+
+======================================================================
+25. CURRENT PROJECT STATUS SNAPSHOT
+======================================================================
+
+COMPLETED / OBSERVED:
+- Bro's Kitchen business and website concept documented.
+- Original visual project plan discussed.
+- Next.js project created in D:\bro_xyz.
+- Next.js local server runs at localhost:3000.
+- Root app/ App Router structure inspected.
+- Tailwind CSS 4 is present.
+- Framer Motion and Lucide React were installed.
+- Cinematic hero section implemented.
+- User reviewed the hero screenshot.
+- User confirmed the dark colour combination and current animation quality are good.
+
+REQUESTED / IN PROGRESS:
+- Make Bro's Kitchen wordmark much larger.
+- Replace simple BK square with a distinctive abstract friendship logo.
+- Previous flame-style logo was rejected as too ordinary.
+- Remove OUR SPECIAL floating card.
+- Add five attractive food images that automatically slide in the hero visual.
+- Preserve the existing colours and good animations.
+- Provide full code files when making updates.
+
+NOT YET SHOWN AS IMPLEMENTED:
+- Full navigation and all public sections.
+- Menu management connected to a database.
+- Two-admin authentication.
+- Protected admin routes.
+- Product add/edit/delete.
+- Billing calculations.
+- Quantity +1 and manual quantity entry.
+- Per-product totals and grand totals.
+- Daily sales storage/history.
+- Date/year dashboard.
+- Two-date comparison.
+- PDF report generation.
+- Public shareable report links.
+- PWA installation/service worker.
+- Production deployment.
+- Custom domain.
+
+======================================================================
+26. FINAL PROJECT VISION
+======================================================================
+
+Bro's Kitchen should become a premium digital restaurant brand and a practical business-management tool.
+
+A customer or visitor should see a polished public website with:
+- Memorable brand identity.
+- Large Bro's Kitchen wordmark.
+- Unique abstract friendship logo.
+- Cinematic food visuals.
+- Five-image automatic hero slideshow.
+- Premium motion and interactions.
+- Rice and noodle menu presentation.
+- About / story / founder information.
+- Contact and social links.
+- Responsive mobile and desktop experience.
+
+The two authorised admins should be able to:
+- Log in securely.
+- Add products manually.
+- Set mandatory fixed prices.
+- Edit prices.
+- Enter quantity manually.
+- Increase quantity with +1.
+- See each product's quantity and amount separately.
+- See grand quantity and grand total.
+- Review sales by selected date and year.
+- Compare any two dates.
+- See product-wise growth/decrease.
+- Download daily PDF reports.
+- Share approved reports or the public website without exposing private admin access.
+
+The product must be:
+- Easy enough for the two admins to use during daily business.
+- Reliable for real sales records.
+- Secure.
+- Backed up.
+- Installable as a PWA.
+- Developed carefully, step by step, without losing the user's original idea.
+
+END OF MASTER DOCUMENT
